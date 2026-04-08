@@ -8,6 +8,7 @@ Write at least 3 tests:
 import sys
 from pathlib import Path
 import pytest
+import pandas as pd
 
 # -----------------------
 # Fix: make 'analysis' importable
@@ -37,7 +38,7 @@ def test_extraction_returns_dataframes():
 
     # Check each value is a non-empty DataFrame
     for table, df in data_dict.items():
-        assert isinstance(df, type(pd.DataFrame())), f"{table} is not a DataFrame"
+        assert isinstance(df, pd.DataFrame), f"{table} is not a DataFrame"
         assert len(df) > 0, f"{table} DataFrame is empty"
 
 
@@ -67,11 +68,11 @@ def test_kpi_computation_returns_expected_keys():
     # Optional: check some types
     for name, value in kpi_results.items():
         if "Revenue" in name or "Orders" in name or "City" in name:
-            assert isinstance(value, type(pd.DataFrame())), f"{name} should be a DataFrame"
+            assert isinstance(value, pd.DataFrame), f"{name} should be a DataFrame"
         elif "Average Order Value" in name:
             assert isinstance(value, float), f"{name} should be a float"
         elif "Top Product Category" in name:
-            assert isinstance(value, type(pd.Series())), f"{name} should be a Series"
+            assert isinstance(value, pd.Series), f"{name} should be a Series"
 
 
 def test_statistical_test_returns_pvalue():
@@ -96,3 +97,4 @@ def test_statistical_test_returns_pvalue():
             found_pvalue = True
 
     assert found_pvalue, "No numeric p-value found in results"
+    
