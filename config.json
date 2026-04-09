@@ -1,0 +1,7 @@
+{
+  "Monthly Revenue": {"target": 10000},
+  "Weekly Orders": {"target": 300},
+  "Average Order Value": {"target": 40},
+  "Revenue by City": {"target": 5000},
+  "Top Product Category": {"target": 100}
+}

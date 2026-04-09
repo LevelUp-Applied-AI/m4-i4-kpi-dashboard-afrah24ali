@@ -28,6 +28,6 @@
 
 ## Recommendations
 
-1. Increase marketing and promotional efforts in Amman, such as city‑wide discounts or “Amman‑only” offers, to capitalize on its high‑revenue customer base.  
-2. Maintain and expand inventory and promotions for “Electronics” products, and consider bundling related items (e.g., accessories), to further raise average order value across the platform.  
+1. Increase marketing and promtional efforts in Amman such as city wide discounts or Amman only offers to capitalize on it's high revenue customer base. 
+2. Maintain and expand inventory and promotions for "Electronics" products and consider bundling related items (e.g accessories) to futher raise average order value across the platform. 
 3. Aligh opertional capacity (wherehoues staffing ,delivery slots ,customer support) with the growth monthly and weekly order volume especially on weekrnds and in peak months to maintain fast delivery times and customer satisfavtion.
