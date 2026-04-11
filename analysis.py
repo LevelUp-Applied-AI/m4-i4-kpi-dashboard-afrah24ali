@@ -123,16 +123,63 @@ def create_visualizations(kpis):
     reset_output_folder()
     sns.set_style("whitegrid")
 
-    # Monthly
-    plt.figure()
-    sns.lineplot(data=kpis["Monthly Revenue"], x="order_date", y="revenue")
+    # ---------------- 1. Monthly Revenue ----------------
+    plt.figure(figsize=(8, 5))
+    sns.lineplot(data=kpis["Monthly Revenue"], x="order_date", y="revenue", marker="o")
+    plt.title("Monthly Revenue")
     plt.savefig("output/monthly_revenue.png")
     plt.close()
 
-    # Weekly
-    plt.figure()
-    sns.lineplot(data=kpis["Weekly Orders"], x="order_date", y="order_id")
+    # ---------------- 2. Weekly Orders ----------------
+    plt.figure(figsize=(8, 5))
+    sns.lineplot(data=kpis["Weekly Orders"], x="order_date", y="order_id", marker="o")
+    plt.title("Weekly Orders")
     plt.savefig("output/weekly_orders.png")
+    plt.close()
+
+    # ---------------- 3. Average Order Value ----------------
+    plt.figure(figsize=(5, 4))
+    plt.bar(["AOV"], [kpis["Average Order Value"]])
+    plt.title("Average Order Value")
+    plt.ylabel("Revenue")
+    plt.savefig("output/aov.png")
+    plt.close()
+
+    # ---------------- 4. Revenue by City ----------------
+    plt.figure(figsize=(8, 5))
+    sns.barplot(data=kpis["Revenue by City"], x="city", y="revenue")
+    plt.title("Revenue by City")
+    plt.xticks(rotation=45)
+    plt.savefig("output/revenue_by_city.png")
+    plt.close()
+
+    # ---------------- 5. Top Product Category ----------------
+    plt.figure(figsize=(8, 5))
+    top_df = kpis["Top Product Category"].reset_index().head(5)
+    sns.barplot(data=top_df, x="category", y="quantity")
+    plt.title("Top Product Categories")
+    plt.xticks(rotation=45)
+    plt.savefig("output/top_category.png")
+    plt.close()
+
+    # ---------------- MULTI-CHART DASHBOARD ----------------
+    fig, ax = plt.subplots(2, 2, figsize=(12, 10))
+
+    sns.lineplot(data=kpis["Monthly Revenue"], x="order_date", y="revenue", ax=ax[0, 0])
+    ax[0, 0].set_title("Monthly Revenue")
+
+    sns.lineplot(data=kpis["Weekly Orders"], x="order_date", y="order_id", ax=ax[0, 1])
+    ax[0, 1].set_title("Weekly Orders")
+
+    sns.barplot(data=kpis["Revenue by City"], x="city", y="revenue", ax=ax[1, 0])
+    ax[1, 0].set_title("Revenue by City")
+
+    top_df = kpis["Top Product Category"].reset_index().head(5)
+    sns.barplot(data=top_df, x="category", y="quantity", ax=ax[1, 1])
+    ax[1, 1].set_title("Top Categories")
+
+    plt.tight_layout()
+    plt.savefig("output/dashboard.png")
     plt.close()
 
 
